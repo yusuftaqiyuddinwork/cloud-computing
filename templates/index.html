@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folder Management &mdash; Manajemen S3 Lokal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__crate" aria-hidden="true">&#9744;</span>
+    <div>
+      <h1>FOLDER MANAGEMENT</h1>
+      <p class="topbar__tag">Manajemen Penyimpanan Objek &mdash; Praktikum Cloud Computing</p>
+    </div>
+  </div>
+  <div class="topbar__endpoint">
+    <span class="label-tag">ENDPOINT</span>
+    <code id="endpoint-value">{{ endpoint }}</code>
+    <span id="conn-status" class="status-dot status-dot--unknown" title="Status koneksi"></span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- SIDE-BAR DAFTAR FOLDER -->
+  <section class="sidebar" aria-label="Daftar Folder">
+    <div class="sidebar__head">
+      <h2>Daftar Folder</h2>
+      <button id="btn-new-bucket" class="btn btn--stamp" type="button">+ Folder Baru</button>
+    </div>
+
+    <form id="form-new-bucket" class="inline-form hidden">
+      <input id="input-bucket-name" type="text" placeholder="nama-folder-baru" autocomplete="off">
+      <div class="inline-form__actions">
+        <button type="submit" class="btn btn--primary">Buat</button>
+        <button type="button" id="btn-cancel-bucket" class="btn btn--ghost">Batal</button>
+      </div>
+    </form>
+
+    <ul id="bucket-list" class="bucket-list">
+      
+    </ul>
+
+    <p id="bucket-empty" class="empty-note hidden">Belum ada Folder. Buat satu untuk memulai.</p>
+  </section>
+
+  <!-- PANEL UTAMA ISI FOLDER -->
+  <section class="manifest" aria-label="Isi Folder">
+    <div id="manifest-empty" class="manifest__placeholder">
+      <span class="placeholder-icon" aria-hidden="true">&#9744;</span>
+      <p>Pilih folder di sebelah kiri untuk melihat isinya,<br>atau buat folder baru bila belum ada.</p>
+    </div>
+
+    <div id="manifest-content" class="hidden">
+      <div class="manifest__head">
+        <div>
+          <span class="label-tag">ISI FOLDER</span>
+          <h2 id="active-bucket-name">-</h2>
+        </div>
+        <button id="btn-delete-bucket" class="btn btn--danger-outline" type="button">Hapus Folder Ini</button>
+      </div>
+
+      <label id="dropzone" for="input-file" class="dropzone">
+        <input id="input-file" type="file" hidden>
+        <span class="dropzone__stamp">Click</span>
+        <span class="dropzone__text">Tarik berkas ke sini</span>
+      </label>
+
+      <table class="manifest-table">
+        <thead>
+          <tr>
+            <th>Nama Berkas (Key)</th>
+            <th>Ukuran</th>
+            <th>Terakhir Diubah</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="object-rows">
+          
+        </tbody>
+      </table>
+
+      <p id="object-empty" class="empty-note hidden">Folder ini masih kosong.</p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
